@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Redmi Note 8 Pro (`begonia`) Custom ROM Operasyonu
 
-> **Amaç:** Bu dosya, yarın okuldaki Windows (RTX 5060) bilgisayarda açılacak yeni **Antigravity** oturumunun hiçbir bağlam kaybetmeden doğrudan aksiyona geçebilmesi için hazırlanmıştır.
+> **Amaç:** Bu dosya, yarın okuldaki **Ubuntu 20.04** (RTX 5060) bilgisayarda açılacak yeni **Antigravity** oturumunun hiçbir bağlam kaybetmeden doğrudan aksiyona geçebilmesi için hazırlanmıştır.
 
 ---
 
@@ -27,7 +27,8 @@
 5. **Play Integrity & Banka Uygulamaları:**
    - Baştan **Play Integrity Fix (PIF)** + **TrickyStore** (+ gerekirse Zygisk Next / ReZygisk / Shamiko / Hide My Applist) kurulup Türkiye banka uygulamaları, e-Devlet ve NFC test edilecek.
 6. **Kurulum Ortamı:**
-   - Okuldaki **Windows PC (RTX 5060)** + USB kablo (`adb` / `fastboot` / `adb sideload`).
+   - Okuldaki **Ubuntu 20.04 (Linux)** PC (RTX 5060) + USB kablo (`adb` / `fastboot` / `adb sideload`).
+   - **Önemli Ubuntu 20.04 Notu:** `apt` deposundaki `adb`/`fastboot` paketleri çok eskidir (2018-2019 dönemi) ve Android 16 `adb sideload` / dynamic partition işlemlerinde hata verebilir. Mutlaka Google'ın güncel `platform-tools-latest-linux.zip` paketi indirilip kullanılmalıdır (`~/platform-tools`).
 
 ---
 
@@ -35,9 +36,9 @@
 
 Telefon PC'ye bağlandığında şu sırayı **atlamadan** takip et:
 
-### Faz 1: Ortam & Cihaz Doğrulama (Flaşlama Öncesi)
-1. Okul PC'sinde `scripts/preflight-check.ps1` scriptini çalıştır (veya ADB/Fastboot kurulu değilse `winget install Google.PlatformTools` / resmi platform-tools indir).
-2. USB sürücülerini kontrol et (Windows Device Manager'da `Android Bootloader Interface` / `ADB Interface` görünmeli; görünmezse Google USB Driver / Xiaomi USB Driver kur).
+### Faz 1: Ortam & Cihaz Doğrulama (Flaşlama Öncesi — Ubuntu 20.04)
+1. Google'ın güncel Linux `platform-tools` paketini indirip PATH'e ekle (Ubuntu 20.04'ün eski `apt` sürümünü kullanma!), ardından `chmod +x scripts/preflight-check.sh && ./scripts/preflight-check.sh` çalıştır.
+2. USB izinlerini kontrol et (`no permissions` hatası alınırsa `51-android.rules` udev kuralı ekle veya `sudo ~/platform-tools/fastboot` kullan).
 3. Telefon açıkken (USB Hata Ayıklama açık) veya Fastboot'ta şunları **kesin doğrula**:
    - `product` = `begonia`
    - `unlocked` = `yes`

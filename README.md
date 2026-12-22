@@ -19,7 +19,7 @@ Bu depo, **Redmi Note 8 Pro (`begonia` — MediaTek Helio G90T)** cihazına **Pr
 | **Partition & Recovery** | **Dynamic** veya **Static** seçimine uygun **`PBRP-4.0-krispgece`** (Dynamic destekli recovery) |
 | **Root Stratejisi** | Önce **KernelSU / KernelSU-Next** (ROM/kernel destekliyorsa); desteklemiyorsa **Magisk** |
 | **Banka & Play Integrity** | Baştan **Play Integrity Fix (PIF) + TrickyStore** ve gizleme modülleri kurulacak |
-| **Kurulum Ortamı** | Okuldaki Windows PC (RTX 5060) + USB kablo (`adb sideload` / Fastboot) |
+| **Kurulum Ortamı** | Okuldaki **Ubuntu 20.04** PC (RTX 5060) + USB kablo (`adb sideload` / Fastboot — güncel Google Linux `platform-tools`) |
 
 ---
 
@@ -27,10 +27,10 @@ Bu depo, **Redmi Note 8 Pro (`begonia` — MediaTek Helio G90T)** cihazına **Pr
 
 - [`AGENT_HANDOFF.md`](AGENT_HANDOFF.md) — **Yarınki Antigravity oturumu için tam bağlam ve yürütme planı**
 - [`docs/XDA_RESEARCH.md`](docs/XDA_RESEARCH.md) — XDA, Reddit, SourceForge ve MIUITurkiye araştırma özeti (ROM karşılaştırmaları, bilinen hatalar, MediaTek uyarıları)
-- [`docs/FLASHING_GUIDE.md`](docs/FLASHING_GUIDE.md) — Adım adım Windows kurulum rehberi (sürücüler, recovery, wipe/format, sideload)
+- [`docs/FLASHING_GUIDE.md`](docs/FLASHING_GUIDE.md) — Adım adım **Ubuntu 20.04 (Linux)** kurulum rehberi (güncel `platform-tools`, `udev`, recovery, wipe/format, sideload)
 - [`docs/ROOT_AND_PLAY_INTEGRITY.md`](docs/ROOT_AND_PLAY_INTEGRITY.md) — KernelSU / KernelSU-Next, Magisk yedeği, Play Integrity Fix & TrickyStore kurulumu
-- [`docs/TROUBLESHOOTING_AND_UNBRICK.md`](docs/TROUBLESHOOTING_AND_UNBRICK.md) — Bootloop, kamera/NFC sorunları ve MediaTek anti-brick kurtarma rehberi
-- [`scripts/preflight-check.ps1`](scripts/preflight-check.ps1) — Flaşlama öncesi ADB/Fastboot, cihaz kod adı (`begonia`) ve bootloader kilidi doğrulama scripti
+- [`docs/TROUBLESHOOTING_AND_UNBRICK.md`](docs/TROUBLESHOOTING_AND_UNBRICK.md) — Bootloop, kamera/NFC sorunları ve MediaTek anti-brick kurtarma rehberi (Linux `flash_all.sh` dahil)
+- [`scripts/preflight-check.sh`](scripts/preflight-check.sh) — **Ubuntu 20.04 (Bash)** flaşlama öncesi ADB/Fastboot, cihaz kod adı (`begonia`) ve bootloader kilidi doğrulama scripti *(Windows yedeği: [`scripts/preflight-check.ps1`](scripts/preflight-check.ps1))*
 
 ---
 
