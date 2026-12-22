@@ -45,15 +45,31 @@ Telefon PC'ye bağlandığında şu sırayı **atlamadan** takip et:
    - Mevcut Android sürümü = **Android 11 / MIUI 12.5**
    - Önemli veriler yedeklenmiş olmalı!
 
-### Faz 2: Güncel Dosyaları İndirme (XDA / SourceForge)
-1. **Project Infinity-X (`begonia`, Android 16, GApps)** en güncel build'ini (örn. `krispgece` SourceForge / XDA konusundan) indir.
-2. **Partition tipini kontrol et:**
-   - İndirilen zip **Dynamic** ise (standart güncel build'ler) → mutlaka **`PBRP-4.0-krispgece`** (veya geliştiricinin XDA/SourceForge konusunda belirttiği dynamic-destekli recovery) imajını indir.
-   - İndirilen zip **Static** (`static/` klasöründen) ise → yine `PBRP-4.0-krispgece` (ikisini de destekler) veya önerilen A11 static recovery kullan.
-3. İndirilen dosyaların SHA256 / boyut bütünlüğünü kontrol et (yarım inmiş zip flaşlama!).
-4. XDA konusundaki changelog'da **KernelSU / KernelSU-Next** yerleşik mi kontrol et:
-   - Yerleşikse: İlgili **KernelSU / KernelSU-Next Manager APK** indir.
-   - Yerleşik değilse: Uyumlu KSU kernel var mı bak; yoksa **Magisk APK** indir ve ROM içindeki `boot.img` dosyasını yamalamaya hazırlan.
+### Faz 2: Hazır Offline USB Bellek Dosyaları (İndirme Gerekmez!)
+Okul interneti kısıtlı olduğu için tüm büyük dosyalar **önceden indirilip doğrulanarak USB belleğe (`begonia-flash/`) konuldu** (Ubuntu'da genelde `/media/$USER/<usb-adi>/begonia-flash/` altında mount olur):
+
+- **ROM (Dynamic — Android 16 GApps, 2026-10-01 güvenlik yaması):**  
+  `begonia-flash/rom/Project_Infinity-X-3.12-begonia-12.10.2026-GAPPS-UNOFFICIAL.zip`  
+  *(2,280.31 MB — MD5 doğrulandı: `439487d4e7333194c8fd31d7cca39c90`)*
+- **Recovery (Dynamic + Static destekli):**  
+  `begonia-flash/recovery/PBRP-4.0-begonia-20261011-krispgece-UNOFFICIAL.img`  
+  *(64.00 MB — SHA256 doğrulandı: `150c3fa2de776a2a9eb1b6e1521d9f619dc54502c42d00ac04d32fdf9641ea7a`)*
+- **Güncel Linux Platform Tools (Ubuntu 20.04 için):**  
+  `begonia-flash/tools/platform-tools-latest-linux.zip` *(9.13 MB — direkt `unzip` edip PATH'e ekle)*
+- **Offline Root & Play Integrity Seti (`begonia-flash/root-and-integrity/`):**
+  - `KernelSU_Next_v3.4.2-spoofed_33355-release.apk` (15.91 MB)
+  - `Magisk-v31.1.apk` (10.18 MB — *Not: ROM'un kerneli OpenELA 4.14 LTS non-GKI olduğu için KSU kernelde gömülü değilse Magisk v31.1 ile `boot.img` yamalayıp devam et*)
+  - `ReZygisk-v1.0.0-release.zip` (0.48 MB)
+  - `PlayIntegrityFork-v19.zip` (0.33 MB)
+  - `Tricky-Store-v1.4.1-245-72b2e84-release.zip` (2.71 MB)
+- **Offline Repo Kopyası & Geliştirici Notu:**  
+  `begonia-flash/repo/` ve `begonia-flash/SOURCEFORGE_README.md`
+- **Resmi Referanslar:**  
+  - XDA ROM Konusu: `https://xdaforums.com/t/4802620/`  
+  - XDA Recovery Konusu: `https://xdaforums.com/t/4804111/`  
+  - OTA Changelog: `https://github.com/krispgece/infinity_ota/blob/16/changelog/begonia.md`
+
+> ⚠️ **KRİTİK UYARI (`SOURCEFORGE_README.md`):** Bu ROM zip'i `preloader` ve `lk` dahil firmware'i otomatik flaşlar! Flaşlamadan önce telefonun **en az %60 şarjlı** olduğundan emin ol ve kurulumu **ASLA yarıda kesme!**
 
 ### Faz 3: Flaşlama (`docs/FLASHING_GUIDE.md`)
 1. Fastboot moduna al (`Güç + Ses Kısma`).

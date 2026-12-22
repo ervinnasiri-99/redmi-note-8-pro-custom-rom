@@ -34,6 +34,18 @@ Bu depo, **Redmi Note 8 Pro (`begonia` — MediaTek Helio G90T)** cihazına **Pr
 
 ---
 
+## Offline USB Bellek Envanteri (`begonia-flash/`)
+
+Okul interneti kısıtlı olduğu için tüm büyük dosyalar önceden indirilip hash doğrulaması yapılarak USB belleğe (`begonia-flash/`) hazırlandı:
+
+| Klasör | Dosya | Boyut | Doğrulama |
+| :--- | :--- | :--- | :--- |
+| `rom/` | `Project_Infinity-X-3.12-begonia-12.10.2026-GAPPS-UNOFFICIAL.zip` | 2,280.31 MB | MD5 ✅ `439487d4...a39c90` |
+| `recovery/` | `PBRP-4.0-begonia-20261011-krispgece-UNOFFICIAL.img` | 64.00 MB | SHA256 ✅ `150c3fa2...41ea7a` |
+| `tools/` | `platform-tools-latest-linux.zip` | 9.13 MB | ZIP ✅ |
+| `root-and-integrity/` | `KernelSU_Next_v3.4.2-spoofed_33355-release.apk`, `Magisk-v31.1.apk`, `ReZygisk-v1.0.0-release.zip`, `PlayIntegrityFork-v19.zip`, `Tricky-Store-v1.4.1-245-72b2e84-release.zip` | ~29.6 MB | ZIP/APK ✅ |
+| `repo/` | Bu GitHub reposunun offline kopyası | < 1 MB | Hazır ✅ |
+
 ## Kritik MediaTek (`begonia`) Altın Kuralları
 
 1. **Android 11 (MIUI 12.5) tabanı şarttır:** Android 10/9 tabanından doğrudan modern AOSP/Recovery flaşlamak **hard brick** riskidir.
