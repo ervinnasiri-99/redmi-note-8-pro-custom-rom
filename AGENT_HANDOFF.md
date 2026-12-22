@@ -1,4 +1,4 @@
-# AGENT HANDOFF — Redmi Note 8 Pro (`begonia`) Custom ROM Operasyonu
+# AGENT HANDOFF — Redmi Note 8 (`ginkgo`) Custom ROM Operasyonu
 
 > **Amaç:** Bu dosya, yarın okuldaki **Ubuntu 20.04** (RTX 5060) bilgisayarda açılacak yeni **Antigravity** oturumunun hiçbir bağlam kaybetmeden doğrudan aksiyona geçebilmesi için hazırlanmıştır.
 
@@ -6,95 +6,80 @@
 
 ## 1. Kullanıcı & Oturum Bağlamı
 
-- **Dil / Ton:** Türkçe, samimi ama teknik olarak son derece titiz ve güvenlik odaklı (MediaTek cihazda brick riski sıfıra indirilmeli).
-- **Senaryo:** Kullanıcının arkadaşı eski telefonu olan **Redmi Note 8 Pro**'yu getirecek; birlikte güncel bir Custom ROM + Root + Play Integrity gizleme kurulumu yapılacak.
+- **Dil / Ton:** Türkçe, samimi ama teknik olarak son derece titiz ve güvenlik odaklı.
+- **Senaryo:** Kullanıcının arkadaşı eski telefonu olan **düz Redmi Note 8 (`ginkgo` — Qualcomm Snapdragon 665)** cihazını getirecek; birlikte **Official Project Infinity-X 3.12 (Android 16 — GApps)** + **Root & Play Integrity gizleme** kurulumu yapılacak.
+- **Önemli Düzeltme:** Repo adı ilk başta `redmi-note-8-pro-custom-rom` açılmıştı, ancak gerçek cihaz **Redmi Note 8 (`ginkgo`)**'dir! Flaşlama öncesi `preflight-check.sh` ile cihazın gerçekten **`ginkgo`** (veya unified `willow` — Note 8T) olduğunu doğrula; eğer **`biloba`** (Note 8 2021 MediaTek) veya **`begonia`** (Note 8 Pro) çıkarsa **DUR ve flaşlama YAPMA!**
 - **Bootloader Varsayımı:** Bootloader'ın önceden açılmış olduğu varsayılıyor, **ancak flaşlamaya başlamadan önce `fastboot getvar unlocked` ile mutlaka doğrulanmalıdır.**
 
 ---
 
-## 2. Onaylanmış Kararlar (`/grill-me` Çıktısı)
+## 2. Onaylanmış Kararlar
 
-1. **Kullanım Hedefi:** Günlük/yedek akıcı kullanım + pil ömrü + Helio G90T oyun performansı + banka uygulamalarının çalışması.
+1. **Kullanım Hedefi:** Günlük/yedek akıcı kullanım + pil ömrü + oyun performansı + banka uygulamalarının çalışması.
 2. **Cihaz & Mevcut Yazılım:**
-   - Model: **Redmi Note 8 Pro** (Kod adı: **`begonia`** — Global / NFC'li varyant; Hindistan `begoniain` değil).
-   - Mevcut Sistem: Stok **MIUI 12.5 (Android 11)**.
-   - IMEI Durumu: Resmi kayıtlı, **IMEI repair yok** *(yine de ekstra güvenlik için NVRAM/NVDATA yedeği önerilebilir)*.
-3. **Seçilen ROM:** **Project Infinity-X (Android 16 — GApps dahili)**.
-   - *Not:* Kullanıcı Android 14 ROM'larını (crDroid 10.x, PixelOS A14) eski bulup açıkça reddetti; kesinlikle **Android 15/16** ve öncelikli olarak **Project Infinity-X (Android 16)** istiyor.
-4. **Root Stratejisi:**
-   - **Birincil tercih:** **KernelSU / KernelSU-Next** (ROM'un kerneli destekliyorsa veya uyumlu `begonia` A16 KSU kerneli varsa).
-   - **Yedek plan:** KernelSU desteklemiyorsa **Magisk** (`boot.img` yamalama / zip).
-5. **Play Integrity & Banka Uygulamaları:**
-   - Baştan **Play Integrity Fix (PIF)** + **TrickyStore** (+ gerekirse Zygisk Next / ReZygisk / Shamiko / Hide My Applist) kurulup Türkiye banka uygulamaları, e-Devlet ve NFC test edilecek.
-6. **Kurulum Ortamı:**
-   - Okuldaki **Ubuntu 20.04 (Linux)** PC (RTX 5060) + USB kablo (`adb` / `fastboot` / `adb sideload`).
-   - **Önemli Ubuntu 20.04 Notu:** `apt` deposundaki `adb`/`fastboot` paketleri çok eskidir (2018-2019 dönemi) ve Android 16 `adb sideload` / dynamic partition işlemlerinde hata verebilir. Mutlaka Google'ın güncel `platform-tools-latest-linux.zip` paketi indirilip kullanılmalıdır (`~/platform-tools`).
+   - Model: **Redmi Note 8** (`ginkgo` — Qualcomm Snapdragon 665, **Non-Dynamic** partition).
+   - Gerekli Taban Firmware: Stok **MIUI 12.5 (Android 11 — `V12.5.2.0.RCOMIXM` Global)**.
+3. **Seçilen ROM:** **Official Project Infinity-X 3.12 (Android 16 — GApps, OFFICIAL)** (Maintainer: `tejas101k`, resmi XDA konusu: `https://xdaforums.com/t/4711908/`).
+   - *Not:* HyperOS 2/3 & OneUI portları repartition gerektirdiği ve Snapdragon 665'te ağır/buglı olabildiği için kullanıcı resmi **Project Infinity-X 3.12 (Android 16)** seçti.
+4. **Root & Play Integrity Stratejisi:**
+   - **Stok 4.14.357-openela-perf kernelde KernelSU gömülü DEĞİLDİR** (`CONFIG_KSU` kapalı, non-GKI 4.14).
+   - Resmi olarak önerilen **Magisk v31.1** + **ReZygisk + PlayIntegrityFork v19 + TrickyStore v1.4.1** kurulacak.
+   - *(Opsiyonel not: Kullanıcı özellikle KernelSU-Next isterse XDA konusu `4810498`'deki `Jan86`'nın 4.14 uyumlu `boot-ginkgo-InfinityX-v3.12-KSUN-v3.4.0.img` + Manager v3.4.0-legacy ikilisi gerekir; v3.4.2+ 4.14 kernelde çalışmaz!)*
+5. **Kurulum Ortamı:**
+   - Okuldaki **Ubuntu 20.04 LTS** PC (RTX 5060) + Ventoy USB (`ginkgo-flash/` içinde tüm dosyalar offline hazır!).
+   - **Ubuntu 20.04 Uyarısı:** `apt` deposundaki `adb`/`fastboot` çok eskidir! Mutlaka USB bellekteki `ginkgo-flash/tools/platform-tools-latest-linux.zip` arşivini `$HOME/platform-tools` içine çıkarıp onu kullan.
 
 ---
 
-## 3. Yarınki Antigravity Ajanı İçin Adım Adım Yürütme Planı
+## 3. Hazır Offline USB Bellek Dosyaları (`ginkgo-flash/`)
 
-Telefon PC'ye bağlandığında şu sırayı **atlamadan** takip et:
+Okul interneti kısıtlı olduğu için tüm dosyalar **önceden indirilip doğrulanarak Ventoy USB belleğe** konuldu (Ubuntu'da genelde `/media/$USER/Ventoy/ginkgo-flash/` altında mount olur):
 
-### Faz 1: Ortam & Cihaz Doğrulama (Flaşlama Öncesi — Ubuntu 20.04)
-1. Google'ın güncel Linux `platform-tools` paketini indirip PATH'e ekle (Ubuntu 20.04'ün eski `apt` sürümünü kullanma!), ardından `chmod +x scripts/preflight-check.sh && ./scripts/preflight-check.sh` çalıştır.
-2. USB izinlerini kontrol et (`no permissions` hatası alınırsa `51-android.rules` udev kuralı ekle veya `sudo ~/platform-tools/fastboot` kullan).
-3. Telefon açıkken (USB Hata Ayıklama açık) veya Fastboot'ta şunları **kesin doğrula**:
-   - `product` = `begonia`
-   - `unlocked` = `yes`
-   - Mevcut Android sürümü = **Android 11 / MIUI 12.5**
-   - Önemli veriler yedeklenmiş olmalı!
-
-### Faz 2: Hazır Offline USB Bellek Dosyaları (İndirme Gerekmez!)
-Okul interneti kısıtlı olduğu için tüm büyük dosyalar **önceden indirilip doğrulanarak USB belleğe (`begonia-flash/`) konuldu** (Ubuntu'da genelde `/media/$USER/<usb-adi>/begonia-flash/` altında mount olur):
-
-- **ROM (Dynamic — Android 16 GApps, 2026-10-01 güvenlik yaması):**  
-  `begonia-flash/rom/Project_Infinity-X-3.12-begonia-12.10.2026-GAPPS-UNOFFICIAL.zip`  
-  *(2,280.31 MB — MD5 doğrulandı: `439487d4e7333194c8fd31d7cca39c90`)*
-- **Recovery (Dynamic + Static destekli):**  
-  `begonia-flash/recovery/PBRP-4.0-begonia-20261011-krispgece-UNOFFICIAL.img`  
-  *(64.00 MB — SHA256 doğrulandı: `150c3fa2de776a2a9eb1b6e1521d9f619dc54502c42d00ac04d32fdf9641ea7a`)*
-- **Güncel Linux Platform Tools (Ubuntu 20.04 için):**  
-  `begonia-flash/tools/platform-tools-latest-linux.zip` *(9.13 MB — direkt `unzip` edip PATH'e ekle)*
-- **Offline Root & Play Integrity Seti (`begonia-flash/root-and-integrity/`):**
-  - `KernelSU_Next_v3.4.2-spoofed_33355-release.apk` (15.91 MB)
-  - `Magisk-v31.1.apk` (10.18 MB — *Not: ROM'un kerneli OpenELA 4.14 LTS non-GKI olduğu için KSU kernelde gömülü değilse Magisk v31.1 ile `boot.img` yamalayıp devam et*)
+- **ROM (Official Android 16 GApps — Non-Dynamic):**  
+  `ginkgo-flash/rom/Project_Infinity-X-3.12-ginkgo-23.09.2026-GAPPS-OFFICIAL.zip`  
+  *(1,855.61 MB — Resmi MD5: `13bd7099e487467ee88a8f2524691829`)*
+- **Recovery (Official Stable Non-Dynamic OrangeFox `R12.0_1`):**  
+  `ginkgo-flash/recovery/OrangeFox-R12.0_1-ginkgo-recovery.img` *(Fastboot flaşlamak için zip'ten çıkarıldı)*  
+  `ginkgo-flash/recovery/OrangeFox-R12.0_1-ginkgo.zip` *(61.62 MB — Resmi MD5: `3b1f534fded6146f4807355706b741bb`)*
+- **Güncel Linux Platform Tools (Ubuntu 20.04):**  
+  `ginkgo-flash/tools/platform-tools-latest-linux.zip` *(9.13 MB)*
+- **Offline Root & Play Integrity Seti (`ginkgo-flash/root-and-integrity/`):**
+  - `Magisk-v31.1.apk` (10.18 MB — **birincil önerilen**)
   - `ReZygisk-v1.0.0-release.zip` (0.48 MB)
   - `PlayIntegrityFork-v19.zip` (0.33 MB)
   - `Tricky-Store-v1.4.1-245-72b2e84-release.zip` (2.71 MB)
-- **Offline Repo Kopyası & Geliştirici Notu:**  
-  `begonia-flash/repo/` ve `begonia-flash/SOURCEFORGE_README.md`
-- **Resmi Referanslar:**  
-  - XDA ROM Konusu: `https://xdaforums.com/t/4802620/`  
-  - XDA Recovery Konusu: `https://xdaforums.com/t/4804111/`  
-  - OTA Changelog: `https://github.com/krispgece/infinity_ota/blob/16/changelog/begonia.md`
-
-> ⚠️ **KRİTİK UYARI (`SOURCEFORGE_README.md`):** Bu ROM zip'i `preloader` ve `lk` dahil firmware'i otomatik flaşlar! Flaşlamadan önce telefonun **en az %60 şarjlı** olduğundan emin ol ve kurulumu **ASLA yarıda kesme!**
-
-### Faz 3: Flaşlama (`docs/FLASHING_GUIDE.md`)
-1. Fastboot moduna al (`Güç + Ses Kısma`).
-2. Recovery flaşla: `fastboot flash recovery <recovery>.img`
-3. **Anında** Recovery'ye gir (`Güç + Ses Açma` — MIUI'nin recovery'yi ezmesine izin verme!).
-4. `Wipe` → `Format Data` → `yes` (şifrelemeyi kaldır).
-5. Recovery'yi yeniden başlat (`Reboot` → `Recovery`) — özellikle Dynamic partition / şifreleme sonrası temiz mount için iyi pratik.
-6. `ADB Sideload` (veya MicroSD/OTG) ile **Project Infinity-X (Android 16 GApps)** zip'ini flaşla.
-7. İlk açılışı yap (5–15 dakika sürebilir, sabırlı ol).
-
-### Faz 4: Root, Play Integrity & Donanım Testleri (`docs/ROOT_AND_PLAY_INTEGRITY.md`)
-1. KernelSU / KernelSU-Next (veya Magisk) kurulumunu tamamla.
-2. **Play Integrity Fix (PIF)** + **TrickyStore** (+ Zygisk/gizleme) kur, Play Integrity Checker ile `BASIC` / `DEVICE` (ve mümkünse `STRONG`) doğrula.
-3. Kritik donanım testlerini kullanıcıyla birlikte yap:
-   - Ön + arka 64MP + geniş açı kamera (çöküyorsa `begonia` uyumlu GCam + XML kur)
-   - NFC okuma / ödeme
-   - Wi-Fi, Bluetooth, mobil veri / VoLTE, parmak izi, hızlı şarj
-   - Banka uygulaması & e-Devlet açılış testi
+- **Resmi Referans Linkleri:**
+  - XDA ROM Konusu: `https://xdaforums.com/t/4711908/`
+  - Resmi Flash Guide: `https://raw.githubusercontent.com/ProjectInfinity-X/official_devices/refs/heads/16/flashguide/ginkgo.txt`
+  - Resmi Changelog: `https://raw.githubusercontent.com/ProjectInfinity-X/official_devices/refs/heads/16/changelog/ginkgo.txt`
 
 ---
 
-## 4. Kırmızı Çizgiler (ASLA Yapma)
+## 4. Yarınki Antigravity Ajanı İçin Adım Adım Yürütme Planı
 
-- Bootloader `unlocked: yes` doğrulanmadan hiçbir imaj flaşlama.
-- Android 10 / 9 MIUI tabanında olduğu tespit edilirse önce resmi **MIUI 12.5 (Android 11) Global Fastboot ROM**'a yükseltmeden custom recovery/ROM flaşlama.
-- Dynamic partition build'ini standart static recovery ile flaşlamaya çalışma.
-- MediaTek `preloader` / `lk` partisyonlarına rastgele/uyumsuz imaj yazma.
-- PC uyku moduna geçmesin; USB 2.0 / anakart arka portu (mümkünse kesintisiz kablo) kullan.
+### Faz 1: Ortam & Cihaz Doğrulama (Ubuntu 20.04)
+1. USB belleği bul (`/media/$USER/Ventoy/ginkgo-flash/`), `platform-tools-latest-linux.zip` dosyasını `~/platform-tools/` içine çıkar ve `export PATH="$HOME/platform-tools:$PATH"` yap.
+2. `./scripts/preflight-check.sh` çalıştır ve şunları **kesin doğrula**:
+   - `product` = `ginkgo` (veya unified `willow` — **ASLA `biloba` veya `begonia` değil!**)
+   - `unlocked` = `yes`
+   - Mevcut Android sürümü = **Android 11 / MIUI 12.5 (`V12.5.2.0.RCOMIXM`)**
+   - Önemli veriler yedeklenmiş ve şarj **%50+** olmalı!
+
+### Faz 2: Recovery & ROM Flaşlama (`docs/FLASHING_GUIDE.md`)
+1. Fastboot moduna al (`Güç + Ses Kısma`).
+2. Official Non-Dynamic OrangeFox recovery'yi flaşla:
+   ```bash
+   fastboot flash recovery /media/$USER/Ventoy/ginkgo-flash/recovery/OrangeFox-R12.0_1-ginkgo-recovery.img
+   ```
+3. **Anında** Recovery'ye gir (`Güç + Ses Açma`).
+4. **Clean Flash (Önerilen — `adb sideload` + zorunlu `Format Data`):**
+   - Wipe: `Dalvik`, `Cache`, `System`, `Vendor`, `Data`
+   - `ADB Sideload` başlat → `adb sideload Project_Infinity-X-3.12-ginkgo-23.09.2026-GAPPS-OFFICIAL.zip`
+   - **ZORUNLU:** `Wipe` → `Format Data` → `yes` *(basit wipe bootloop'a yol açar!)*
+   - **Reboot System** — ilk açılış 5–15 dk sürebilir. *(Not: Root'u ilk başarılı açılıştan SONRA kur!)*
+   - *(Eğer MIUI'den gelirken Mi logosunda döngüye girerse Fastboot'tan `fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img` uygula.)*
+
+### Faz 3: Root (Magisk v31.1), Play Integrity & Testler (`docs/ROOT_AND_PLAY_INTEGRITY.md`)
+1. İlk açılış başarılı olunca **Magisk v31.1** kur (`Magisk-v31.1.apk` → OrangeFox ile veya `boot.img` yamalayarak).
+2. **ReZygisk + PlayIntegrityFork v19 + TrickyStore v1.4.1** modüllerini kur ve yeniden başlat.
+3. Kritik testleri yap: Wi-Fi (2.4 & 5 GHz), parmak izi, kamera (MIUI Camera yoksa `ginkgo` uyumlu GCam kur), VoLTE/arama, Play Integrity (`DEVICE`/`STRONG`) ve banka uygulamaları.

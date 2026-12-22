@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Redmi Note 8 Pro (begonia) Custom ROM Preflight Check — Ubuntu 20.04 (Linux)
+# Redmi Note 8 (ginkgo) Custom ROM Preflight Check — Ubuntu 20.04 (Linux)
 
 set -u
 
 echo "============================================================"
-echo " Redmi Note 8 Pro (begonia) - Ubuntu 20.04 Preflight Check"
+echo " Redmi Note 8 (ginkgo) - Ubuntu 20.04 Preflight Check"
 echo "============================================================"
 echo ""
 
@@ -14,14 +14,13 @@ FB_BIN="$(command -v fastboot || true)"
 
 if [[ -z "$ADB_BIN" ]]; then
   echo "[HATA] 'adb' PATH icinde bulunamadi!"
-  echo "       Ubuntu 20.04 apt surumu eskidir; guncel Google platform-tools indir:"
-  echo "       curl -LO https://dl.google.com/android/repository/platform-tools-latest-linux.zip"
-  echo "       unzip -o platform-tools-latest-linux.zip -d ~/ && export PATH=\"\$HOME/platform-tools:\$PATH\""
+  echo "       USB bellekteki guncel platform-tools'u cikar:"
+  echo "       unzip -o /media/\$USER/Ventoy/ginkgo-flash/tools/platform-tools-latest-linux.zip -d ~/ && export PATH=\"\$HOME/platform-tools:\$PATH\""
 else
   echo "[OK] adb bulundu: $ADB_BIN"
   adb version | head -n 2
   if [[ "$ADB_BIN" == "/usr/bin/adb" ]]; then
-    echo "[UYARI] /usr/bin/adb (Ubuntu 20.04 apt surumu) eski olabilir! Android 16 sideload icin ~/platform-tools onerilir."
+    echo "[UYARI] /usr/bin/adb (Ubuntu 20.04 apt surumu) eskidir! USB'deki ~/platform-tools onerilir."
   fi
 fi
 
@@ -49,20 +48,20 @@ if [[ -n "$ADB_BIN" ]]; then
     echo "Android Surum : $ANDROID_VER"
     echo "MIUI Surumu   : $MIUI_VER ($INC_VER)"
 
-    if [[ "$DEVICE" != "begonia" ]]; then
-      echo "[UYARI] Cihaz kod adi 'begonia' DEGIL! ($DEVICE) Flaslama YAPMA!"
+    if [[ "$DEVICE" == "ginkgo" || "$DEVICE" == "willow" ]]; then
+      echo "[OK] Cihaz kod adi dogrulandi: $DEVICE (Unified ginkgo/willow)"
     else
-      echo "[OK] Cihaz kod adi dogrulandi: begonia"
+      echo "[KRITIK UYARI] Cihaz kod adi 'ginkgo'/'willow' DEGIL! ($DEVICE) Flaslama YAPMA!"
     fi
 
     if [[ "${ANDROID_VER%%.*}" -lt 11 ]]; then
       echo "[KRITIK UYARI] Android surumu 11'den dusuk ($ANDROID_VER)!"
-      echo "               Once stok MIUI 12.5 (Android 11) yuklenmelidir!"
+      echo "               Once stok MIUI 12.5 (Android 11 / V12.5.2.0.RCOMIXM) yuklenmelidir!"
     else
       echo "[OK] Android tabani uygun ($ANDROID_VER)"
     fi
   else
-    echo "[BILGI] ADB modunda bagli/yetkili cihaz yok (no permissions goruyorsan udev veya sudo gerekebilir)."
+    echo "[BILGI] ADB modunda bagli/yetkili cihaz yok (Fastboot modundaysa normal)."
   fi
 fi
 
@@ -73,7 +72,7 @@ if [[ -n "$FB_BIN" ]]; then
   if [[ -n "$FB_OUT" ]]; then
     echo "$FB_OUT"
     if echo "$FB_OUT" | grep -qi "no permissions"; then
-      echo "[UYARI] USB izni yok! 'sudo $(command -v fastboot) devices' dene veya Xiaomi/Google udev kurali ekle."
+      echo "[UYARI] USB izni yok! 'sudo $(command -v fastboot) devices' dene veya udev kurali ekle."
     else
       echo ""
       echo "Fastboot degiskenleri okunuyor..."

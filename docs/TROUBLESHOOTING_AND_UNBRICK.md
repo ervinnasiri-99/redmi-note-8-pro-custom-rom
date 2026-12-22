@@ -1,67 +1,56 @@
-# Sorun Giderme & MediaTek (`begonia`) Kurtarma (Unbrick) Rehberi
+# Sorun Giderme & Kurtarma Rehberi — Redmi Note 8 (`ginkgo` — Snapdragon 665)
 
-Redmi Note 8 Pro (`begonia`) MediaTek Helio G90T kullandığı için kurtarma adımlarını önceden bilmek hayat kurtarır.
-
----
-
-## 1. Recovery'de ROM Kurulumu Başlamadan Hata Veriyorsa (`Error 1` / Dynamic Partition Hatası)
-
-- **Sebep:** **Dynamic** partition kullanan Project Infinity-X (Android 16) zip'ini standart **Static** bir TWRP/PBRP ile flaşlamaya çalışıyorsun.
-- **Çözüm:** Fastboot'a dönüp **`PBRP-4.0-krispgece.img`** (veya ROM'un kendi konusunda verilen dynamic-destekli recovery) imajını flaşla, `Format Data -> yes` yap ve tekrar dene.
+Snapdragon 665 (`ginkgo`) MediaTek'e göre çok daha güvenlidir; Fastboot çalıştığı sürece neredeyse her sorun dakikalar içinde kurtarılır!
 
 ---
 
-## 2. Kurulum Sonrası Recovery'ye Geri Atıyorsa (Recovery Loop)
+## 1. MIUI'den Geçerken Mi Logosunda Takılma (AVB / `vbmeta` Hatası)
 
-- **Sebep 1:** `Format Data -> yes` adımı atlanmış (şifreleme çakışması).
-  - **Çözüm:** Recovery → `Wipe` → `Format Data` → `yes` → `Reboot System`.
-- **Sebep 2:** `vbmeta` doğrulama hatası.
-  - **Çözüm:** ROM paketinden veya MIUI 12.5 tabanından uyumlu `vbmeta.img` dosyasını Fastboot ile doğrulama kapalı şekilde flaşla:
-    ```powershell
-    fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
-    ```
-
----
-
-## 3. Bootloop (Açılış Logosunda 20+ Dakika Takılma)
-
-1. Güç tuşuna ~10–15 saniye basılı tutarak telefonu yeniden başlatıp **Güç + Ses Açma** ile Recovery'ye gir.
-2. `Format Data -> yes` yapıp tekrar başlatmayı dene.
-3. Hâlâ açılmıyorsa **Fastboot**'a gir (`Güç + Ses Kısma`).
+- **Sebep:** Stok MIUI'nin Android Verified Boot (AVB) koruması yeni recovery/ROM'u engelliyor.
+- **Çözüm:** Fastboot'a gir (`Güç + Ses Kısma`) ve MIUI 12.5'ten uyumlu `vbmeta.img` ile doğrulamayı kapat:
+  ```bash
+  fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
+  fastboot reboot recovery
+  ```
 
 ---
 
-## 4. Temiz Stok MIUI 12.5'e Dönüş (Soft Brick Kurtarma — Ubuntu 20.04)
+## 2. Kurulum Sonrası Bootloop veya Recovery Loop
 
-Fastboot çalıştığı sürece telefon **kesinlikle kurtarılır**:
+- **Sebep 1:** `Format Data -> yes` atlanmış (sadece Wipe yapılmış).
+  - **Çözüm:** OrangeFox → `Wipe` → `Format Data` → `yes` → `Reboot System`.
+- **Sebep 2:** Yanlışlıkla **Dynamic** recovery kullanılmış (Infinity-X `ginkgo` **Non-Dynamic**'tir!).
+  - **Çözüm:** USB'deki `OrangeFox-R12.0_1-ginkgo-recovery.img` (Non-Dynamic) imajını tekrar flaşla.
+- **Sebep 3:** Dirty flash (önceki ROM üzerine temizlemeden kurulum).
+  - **Çözüm:** `Dalvik`, `Cache`, `System`, `Vendor`, `Data` temizle → `adb sideload` → `Format Data -> yes`.
 
-1. Resmi **Redmi Note 8 Pro (`begonia`) Global MIUI 12.5 (Android 11) Fastboot ROM** (`.tgz` arşivi) indir ve `~/miui-stock/` klasörüne çıkar:
+---
+
+## 3. Bilinen `ginkgo` Android 16 Pürüzleri
+
+- **OrangeFox'ta dahili hafıza garip/şifreli görünüyor:** v3.7+ A16 şifreleme farkından kaynaklanır; ROM ve Magisk flaşlarken dahili hafıza yerine her zaman **`adb sideload`** kullan!
+- **5 GHz Wi-Fi'de ünlem / bağlanmama:** Önce 2.4 GHz ile test et; 5 GHz'de modem kanalını 36/40/44 (DFS dışı) yapmak genelde çözer.
+- **Kamera kalitesi / video:** Stok AOSP kamera yerine `ginkgo` uyumlu **LMC 8.4 / BSG GCam** kur.
+
+---
+
+## 4. Temiz Stok MIUI 12.5'e Dönüş (Ubuntu 20.04)
+
+1. Resmi **Redmi Note 8 (`ginkgo`) Global MIUI 12.5 (`V12.5.2.0.RCOMIXM`) Fastboot ROM** (`.tgz`) indir ve çıkar:
    ```bash
-   mkdir -p ~/miui-stock && tar -xzf begonia_global_images_*.tgz -C ~/miui-stock/
+   mkdir -p ~/miui-stock && tar -xzf ginkgo_global_images_*.tgz -C ~/miui-stock/
    ```
-2. Çıkan klasöre gir ve **ASLA `flash_all_lock.sh` çalıştırma!** Mutlaka bootloader kilidini açık bırakan **`flash_all.sh`** scriptini çalıştır:
+2. **ASLA `flash_all_lock.sh` çalıştırma!** Bootloader'ı açık bırakan **`flash_all.sh`** scriptini çalıştır:
    ```bash
-   cd ~/miui-stock/begonia_global_images_*
+   cd ~/miui-stock/ginkgo_global_images_*
    chmod +x flash_all.sh
    export PATH="$HOME/platform-tools:$PATH"
    ./flash_all.sh
    ```
-   *(Windows PC kullanılıyorsa Mi Flash Tool'da sağ alttan mutlaka `clean all` seçilmelidir; `clean all and lock` ASLA seçilmemelidir.)*
-3. Stok MIUI 12.5'e döndükten sonra sıfırdan temiz başlayabilirsin.
 
 ---
 
-## 5. Hard Brick'ten Kaçınma Kuralları (Kırmızı Liste)
-
-- **ASLA** Android 9/10 MIUI üzerinden Android 11+ AOSP/Recovery flaşlama.
-- **ASLA** `begonia` (Global) yerine `ginkgo` (düz Note 8) dosyası flaşlama!
-- **ASLA** Mi Flash Tool'da `clean all and lock` seçeneğini bırakma (özellikle custom ROM sonrası).
-- **ASLA** emin olmadığın bir `preloader.img` veya `lk.img` dosyasını manuel flaşlama.
-
----
-
-## 6. Sık Karşılaşılan Kurulum Sonrası Sorunlar
-
-- **Kamera çöküyor (Ön / Geniş Açı):** Bazı `begonia` üretim revizyonlarında stok AOSP kamera çökebilir. Çözüm: `begonia` uyumlu **GCam (LMC 8.4 / BSG)** + `begonia` XML config kur.
-- **NFC açılıyor ama kart okumuyor:** Farklı bir kart / POS ile test et; Play Integrity `DEVICE` geçtiğinden emin ol; banka uygulamasının varsayılan temassız ödeme servisi olarak seçildiğini kontrol et.
-- **USB PC'de görünmüyor (Ubuntu 20.04):** `lsusb` ile Xiaomi (`2717`) veya MediaTek (`0e8d`) görünüyor mu bak; `no permissions` hatası için `docs/FLASHING_GUIDE.md` içindeki `udev` kuralını ekle veya `sudo "$HOME/platform-tools/fastboot" devices` dene. Farklı bir USB 2.0/3.0 arka port ve veri aktarımlı kablo kullan.
+## 5. Kırmızı Çizgiler (ASLA Yapma)
+- **ASLA** `ginkgo` yerine `begonia` (Note 8 Pro) veya `biloba` (Note 8 2021) ROM'u flaşlama!
+- **ASLA** `flash_all_lock.sh` / Mi Flash `clean all and lock` çalıştırma!
+- **ASLA** Ubuntu 20.04'ün eski `/usr/bin/adb` paketini kullanma — USB'deki `platform-tools-latest-linux.zip` paketini kullan!

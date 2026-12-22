@@ -1,74 +1,52 @@
-# Root & Play Integrity Gizleme Rehberi (`begonia` — Android 16)
+# Root & Play Integrity Gizleme Rehberi (`ginkgo` — Project Infinity-X 3.12 Android 16)
 
-Kullanıcı tercihi gereği:
-1. **Birincil Hedef:** **KernelSU / KernelSU-Next** (kernel destekliyorsa — banka uygulamalarından gizlenmesi en temiz yöntem).
-2. **Yedek Plan:** KernelSU desteği yoksa **Magisk**.
-3. **Hedef Sonuç:** Türkiye banka uygulamaları, e-Devlet, WhatsApp ve NFC temassız ödeme sorunsuz çalışacak (`MEETS_BASIC_INTEGRITY` + `MEETS_DEVICE_INTEGRITY`, mümkünse `STRONG`).
+> **Önemli XDA Bulgusu:** Official Project Infinity-X 3.12 stok kerneli (`4.14.357-openela-perf`, non-GKI) **KernelSU desteği olmadan** derlenmiştir (`CONFIG_KSU` kapalı). Bu yüzden resmi olarak önerilen ve en sorunsuz yöntem **Magisk v31.1**'dir! *(Tüm dosyalar USB bellekteki `ginkgo-flash/root-and-integrity/` klasöründe offline hazır!)*
 
 ---
 
-## Adım 1: ROM'da KernelSU Desteği Var mı Kontrol Et
+## Adım 1: Magisk v31.1 Kurulumu (İlk Başarılı Açılıştan Sonra)
 
-ROM açıldıktan sonra:
-1. Project Infinity-X XDA/SourceForge sürüm notlarına bak (`KSU` / `KernelSU-Next` dahili mi yazıyor?).
-2. Ayarlar → Telefon Hakkında → Android sürümü → **Çekirdek (Kernel) sürümü** satırına bak.
-3. **KernelSU / KernelSU-Next Manager APK** yükleyip aç:
-   - **"Working / Çalışıyor"** yazıyorsa → **KernelSU hazır!** Direkt Adım 3'e geç.
-   - **"Not installed / Kurulu değil"** yazıyorsa → Ya `begonia` Android 16 uyumlu bir KSU kerneli flaşlanır, ya da riske girmeden **Adım 2 (Magisk Yedek Planı)** uygulanır.
+### Yöntem A — OrangeFox Üzerinden (Hızlı)
+1. USB'deki `Magisk-v31.1.apk` dosyasının kopyasını `Magisk-v31.1.zip` olarak adlandır.
+2. Telefonu Recovery'ye al (**Güç + Ses Açma**), **ADB Sideload** aç ve flaşla:
+   ```bash
+   adb sideload "$USB/root-and-integrity/Magisk-v31.1.zip"
+   ```
+3. Yeniden başlat, telefona `Magisk-v31.1.apk` dosyasını kur ve aç (ek kurulum isterse onayla).
 
----
-
-## Adım 2 (Yedek Plan): Magisk Kurulumu
-
-Eğer ROM kerneli KernelSU desteklemiyorsa en güvenli ve evrensel yol **Magisk**'tir:
-
-1. Resmi GitHub deposundan (`topjohnwu/Magisk`) en güncel **Magisk APK** dosyasını indir ve telefona kur.
-2. **En Temiz Yöntem (`boot.img` yamalama):**
-   - İndirdiğin Project Infinity-X `.zip` dosyasından `boot.img` dosyasını çıkar (eğer `payload.bin` içindeyse `payload-dumper-go` ile çıkar) ve telefona at.
-   - Magisk uygulamasını aç → **Yükle (Install)** → **Bir dosya seç ve yama (Select and Patch a File)** → `boot.img` seç.
-   - Oluşan `magisk_patched-xxxxx.img` dosyasını PC'ye al.
-   - Telefonu Fastboot'a al ve flaşla:
-     ```powershell
-     fastboot flash boot magisk_patched-xxxxx.img
-     fastboot reboot
-     ```
-3. Telefon açılınca Magisk'i aç; ek kurulum isterse onayla ve yeniden başlat.
-4. **Magisk Gizleme Ayarları:**
-   - Ayarlar → **Magisk uygulamasını gizle** (rastgele bir isim ver, örn. "Ayarlar Yardımcısı").
-   - **Zygisk** aç *(veya Zygisk Next / ReZygisk modülü kullan)*.
+### Yöntem B — `boot.img` Yamalama (En Temiz)
+1. ROM `.zip` dosyasından `boot.img` çıkarıp telefona at.
+2. `Magisk-v31.1.apk` kur → **Yükle → Bir dosya seç ve yama** → `boot.img` seç.
+3. Oluşan `magisk_patched-*.img` dosyasını PC'ye al ve Fastboot ile flaşla:
+   ```bash
+   fastboot flash boot magisk_patched-*.img
+   fastboot reboot
+   ```
 
 ---
 
-## Adım 3: Play Integrity & Banka Gizleme Modülleri
+## Adım 2: Magisk Gizleme & Play Integrity Modülleri
 
-Hem **KernelSU / KernelSU-Next** hem de **Magisk** altında modül sekmesinden sırayla kurulacak çekirdek set:
-
-1. **Zygisk Altyapısı:**
-   - KernelSU kullanıyorsan: **Zygisk Next** veya **ReZygisk** modülünü kur.
-   - Magisk kullanıyorsan: Dahili Zygisk veya **ReZygisk** + **Shamiko** (veya **Zygisk Assistant**).
-2. **Play Integrity Fix (PIF):**
-   - Güncel aktif fork'u (örn. `PlayIntegrityFix` / `PlayIntegrityFork`) modül olarak kur.
-3. **TrickyStore (+ gerekirse güncel keybox):**
-   - Bootloader kilidi açık bilgisini (`verifiedBootState`) gizlemek ve `DEVICE` / `STRONG` integrity almak için **TrickyStore** modülünü kur.
-   - `/data/adb/tricky_store/target.txt` içine Google Play Services (`com.google.android.gms`), Google Play Store (`com.android.vending`) ve hassas banka uygulamalarının paket adlarını ekle.
-4. **Cihazı Yeniden Başlat.**
+1. Magisk Ayarları → **Magisk uygulamasını gizle** (rastgele bir isim ver).
+2. Magisk → **Modüller → Depolamadan yükle** sırasıyla USB'deki (`ginkgo-flash/root-and-integrity/`) şu 3 modülü kur:
+   - `ReZygisk-v1.0.0-release.zip` *(Zygisk altyapısı — Magisk'in kendi Zygisk'ini kapalı bırak)*
+   - `PlayIntegrityFork-v19.zip` *(Play Integrity spoof)*
+   - `Tricky-Store-v1.4.1-245-72b2e84-release.zip` *(Bootloader kilidi gizleme / `DEVICE` & `STRONG` integrity)*
+3. Cihazı yeniden başlat.
 
 ---
 
-## Adım 4: Doğrulama & Banka Uygulamaları
+## Adım 3: Banka Uygulamaları & Doğrulama
 
-1. Play Store'dan **Play Integrity API Checker** indirip test et:
-   - `MEETS_BASIC_INTEGRITY`: Yeşil ✅
-   - `MEETS_DEVICE_INTEGRITY`: Yeşil ✅
-   - `MEETS_STRONG_INTEGRITY`: Keybox aktifse Yeşil ✅
-2. **Google Play Store → Ayarlar → Hakkında → Play Protect Sertifikası:** "Cihaz sertifikalı" görünmeli. *(Görünmüyorsa Play Store ve Google Play Hizmetleri'nin önbelleğini/verisini temizleyip telefonu yeniden başlat.)*
-3. **Banka Uygulamaları & e-Devlet:**
-   - **Önemli:** Banka uygulamalarını **ilk kez açmadan önce** KernelSU'da `Umount modules` (varsayılan olarak root verilmeyen uygulamalarda gizlidir) veya Magisk'te **Reddetme Listesi (DenyList)** içine ekle!
-   - Bir uygulama root tespit ederse uygulamanın **Depolama → Verileri Temizle** yap, gizleme listesine ekle ve öyle aç.
-   - Ekstra katı bankalar için **Hide My Applist (HMA)** (LSPosed ile) kullanılabilir.
+1. `Play Integrity API Checker` ile test et (`BASIC` + `DEVICE` yeşil olmalı; güncel keybox ile `STRONG` da geçer).
+2. `/data/adb/tricky_store/target.txt` içine `com.google.android.gms`, `com.android.vending` ve kullanacağın banka uygulamalarının paket adlarını ekle.
+3. Banka uygulamalarını **ilk kez açmadan önce** gizleme/Reddetme Listesine (DenyList) ekle. Eğer bir banka root tespit ederse uygulamanın verilerini temizleyip gizleme listesine aldıktan sonra tekrar aç.
 
 ---
 
-## Kamera Bonusu (64MP / Geniş Açı)
-- Eğer stok kamera uygulamasında ön/geniş açı çöküyorsa veya kalite düşükse:
-  - `begonia` için popüler **LMC 8.4** veya **BSG GCam** + `begonia` XML config dosyasını kurarak 64MP ve tüm lensleri çok daha kaliteli kullanabilirsin.
+## Opsiyonel Not: İleride KernelSU-Next İstersen
+- Stok 4.14 kernelde **KernelSU-Next v3.4.2+ ÇALIŞMAZ** (manual hook desteği 3.4.2'de kaldırıldı, 4.19+ kernel ister).
+- Özellikle KernelSU-Next istersen XDA konusu `4810498` (`Jan86`) üzerinden v3.12 için derlenmiş `boot-ginkgo-InfinityX-v3.12-KSUN-v3.4.0.img` + **KernelSU-Next Manager v3.4.0-legacy** kullanmalısın.
+
+## Kamera Bonusu (`ginkgo`)
+- Güncel A16 Infinity-X'te stok MIUI Camera bulunmuyor. En iyi 48MP / gece çekimi / 1080p-4K video için **`ginkgo` uyumlu GCam (LMC 8.4 veya BSG)** + `ginkgo` XML config kurmanı öneririz.

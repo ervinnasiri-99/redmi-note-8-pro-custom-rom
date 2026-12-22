@@ -1,63 +1,43 @@
-# XDA & Topluluk Araştırma Raporu — Redmi Note 8 Pro (`begonia`)
+# XDA & Topluluk Araştırma Raporu — Redmi Note 8 (`ginkgo`)
 
-**Araştırma Tarihi:** Aralık 2026  
-**Cihaz:** Xiaomi Redmi Note 8 Pro (`begonia` — Global/NFC | `begoniain` — Hindistan/NFC'siz)  
-**İşlemci:** MediaTek Helio G90T (`MT6785`)
-
----
-
-## 1. Güncel Custom ROM Manzarası (XDA, SourceForge, Reddit, MIUITurkiye)
-
-### A. Android 15 & Android 16 (Güncel Nesil — Tercih Edilen Lig)
-
-| ROM | Android Sürümü | Durum | Öne Çıkan Özellikler | Notlar |
-| :--- | :--- | :--- | :--- | :--- |
-| **Project Infinity-X** *(Seçilen)* | **Android 16** (v3.x / v3.12+) | Aktif Unofficial (örn. *krispgece*) | GApps & Vanilla seçenekleri, zengin özelleştirme, modern arayüz, akıcı performans, aktif XDA & SourceForge desteği | Eylül 2026 sonrası **Dynamic** ve **Static** partition olarak ayrıldı. Dynamic için **`PBRP-4.0-krispgece`** gerekir. |
-| **AxionOS** | Android 15 / 16 | Aktif Topluluk Portu | Temiz AOSP/Pixel arayüzü, akıcı performans, bazı build'lerde Dolby Audio & Leica kamera | Alternatif olarak çok beğeniliyor. |
-| **LineageOS 23.x** | Android 16 | Unofficial (örn. *SaalimQuadri*) | Sıfır bloat, saf AOSP/Lineage deneyimi, ham performans | **Dikkat:** `begonia` için *resmi* LineageOS yoktur (resmi destek düz Note 8 `ginkgo` içindir). |
-| **VoltageOS / Styx / Halcyon** | Android 15 / 16 | Deneysel / Topluluk | Minimalist veya erken test build'leri | Günlük ana kullanım için Infinity-X daha olgun. |
-
-### B. Android 14 (Olgun Ama Eski Nesil — Kullanıcı Tarafından Elendi)
-- **crDroid 10.x (Android 14 — Official):** Resmi destek 2024 ortasında (v10.6 civarı) tamamlandı; stabilite ve oyun akıcılığı çok yüksek olsa da Android sürümü ve güvenlik yamaları eskidi.
-- **PixelOS / CherishOS (Android 14):** Temiz ve stabil, ancak artık eski nesil.
-- **Pixel Experience:** Resmi olarak sonlandırıldı (discontinued).
+**Araştırma Tarihi:** Aralık 2026 (Tarayıcı ile XDA & `ProjectInfinity-X/official_devices` üzerinden doğrulandı)  
+**Cihaz:** Xiaomi Redmi Note 8 (`ginkgo` — Qualcomm Snapdragon 665, Non-Dynamic) / Unified Note 8T (`willow`)
 
 ---
 
-## 2. `begonia` (MediaTek Helio G90T) Kritik Teknik Özellikler
+## 1. Resmi Seçilen ROM: Official Project Infinity-X 3.12 (Android 16)
 
-### CFW vs Non-CFW
-- **CFW (Custom Firmware):** Eski Android 10/11 döneminden kalma, manuel firmware flaşlama gerektiren ve hata payı yüksek yöntem. **Artık kullanılmamalıdır.**
-- **Non-CFW (Modern Standart):** Güncel ROM'lar (Project Infinity-X dahil) Non-CFW yapısındadır ve gerekli firmware bileşenlerini (`preloader`, `lk`, `tee`, `tz` vb.) uyumlu şekilde yönetir.
-
-### Dynamic vs Static Partitions (Project Infinity-X Android 16)
-- **Dynamic Partition Build'leri (Standart):** Stok system ve vendor alanlarını kullanarak GPT tablosunu bozmadan `super` dinamik bölümü oluşturur.
-  - **Zorunlu Recovery:** **`PBRP-4.0-krispgece`** (veya geliştiricinin XDA/SourceForge sayfasında yayınladığı dynamic destekli recovery). Standart static PBRP/TWRP kurulumu en başta iptal eder.
-- **Static Partition Build'leri:** `static/` klasörü altında yayınlanır; klasik bölümleme düzeninde kalmak isteyenler içindir. `PBRP-4.0-krispgece` her ikisini de destekler.
-
-### Taban Firmware Kuralı
-- Flaşlama öncesinde cihaz **stok MIUI 12.5 (Android 11)** üzerinde olmalıdır.
-- Android 10 veya 9 MIUI tabanından doğrudan modern recovery/ROM flaşlamak MediaTek'te **hard brick** (Fastboot/Recovery'nin tamamen ölmesi, Yetkili Mi Hesabı / SP Flash Tool bypass gerektiren durum) ile sonuçlanabilir.
+- **Resmi XDA Konusu:** `https://xdaforums.com/t/rom-15-official-unified-project-infinity-x-for-redmi-note-8-8t.4711908/`
+- **Maintainer:** `tejas101k`
+- **Resmi GitHub Branch (`16`):** `https://github.com/ProjectInfinity-X/official_devices/tree/16`
+- **Son Android 16 Build (Final v3.12):** `Project_Infinity-X-3.12-ginkgo-23.09.2026-GAPPS-OFFICIAL.zip` (`1,855.61 MB`, MD5: `13bd7099e487467ee88a8f2524691829`)
+- **Partition Düzeni:** **Non-Dynamic** (`tejas101k` tarafından XDA `#15`'te doğrulandı — dynamic recovery KULLANILMAMALI!)
+- **Gerekli Taban Firmware:** Stok **Android 11 MIUI 12.5 (`V12.5.2.0.RCOMIXM` Global)**
+- **Önerilen Recovery:** **Official Stable Non-Dynamic OrangeFox `R12.0_1`** (veya `flashguide/ginkgo.txt`'de önerilen AOSP ROM recovery) + **`adb sideload`** + **zorunlu `Format Data`**.
 
 ---
 
-## 3. Bilinen `begonia` Pürüzleri ve Çözüm Yolları
+## 2. XDA'da Raporlanan Bilinen Notlar & Pürüzler (`ginkgo` Android 16)
 
-1. **Play Integrity & Banka Uygulamaları:**
-   - Google'ın sıkılaşan attestation kontrolleri nedeniyle custom ROM'lar kutudan çıktığı gibi `MEETS_DEVICE_INTEGRITY` veya `STRONG` testinde zamanla düşebilir.
-   - **Çözüm:** KernelSU / KernelSU-Next (veya Magisk + Zygisk) ile **Play Integrity Fix (PIF)** + **TrickyStore** kurulumu.
-2. **Kamera Sensör Revizyonları:**
-   - Redmi Note 8 Pro'nun farklı üretim partilerinde özellikle ön kamera sensör farkları nedeniyle bazı AOSP stok kameraları çökebiliyor (Force Close) veya 64MP / geniş açı çalışmayabiliyor.
-   - **Çözüm:** ROM'da dahili MIUI/Leica kamera portu varsa onu kullanmak, yoksa `begonia` uyumlu **GCam (BSG / Shamim / LMC8.4 + begonia XML)** kurmak.
-3. **NFC:**
-   - Global (`begonia`) cihazda NFC donanımı mevcuttur; bazı eksik device tree'lerde NFC açılıp kart okumayabilir. Flaşlama sonrası fiziksel temassız kart / POS / banka NFC testi mutlaka yapılmalıdır.
+- **Genel Durum:** SELinux Enforcing, parmak izi, arama/VoLTE, Circle to Search çalışıyor. v3.12'de bildirim çakışması, klasör hizalama, saat widget'ı ve SystemUI medya çökmesi düzeltildi.
+- **Kamera:** Güncel A16 build'lerde stok MIUI Camera yok; daha kaliteli fotoğraf ve 1080p/4K video için `ginkgo` uyumlu **GCam** (LMC 8.4 / BSG) önerilir.
+- **Play Integrity & Banka Uygulamaları:** Kutudan çıktığı gibi Play Integrity tüm bankalarda geçmeyebilir; **Magisk v31.1 + ReZygisk + PlayIntegrityFork + TrickyStore** ile `DEVICE` / `STRONG` integrity alınabilir.
+- **Dirty Flash Uyarısı:** Sürümler arası kirli güncelleme (dirty flash) GApps build'lerde bootloop/ekran titremesi yapabiliyor — **mutlaka Clean Flash + Format Data** yapılmalı!
+- **OrangeFox Şifreleme Notu:** v3.7+ sürümlerde OrangeFox şifre çözme ekranı bazen çıkmayabiliyor; bu yüzden zip flaşlarken dahili depolama yerine **`adb sideload`** kullanmak en temiz yöntemdir.
+- **5 GHz Wi-Fi / IR Blaster:** Bazı kullanıcılar 5 GHz Wi-Fi'de ünlem işareti veya IR blaster sorunları bildirmiş; kurulum sonrası test edilmelidir.
 
 ---
 
-## 4. Başlıca Kaynaklar
+## 3. Root Durumu: Magisk vs KernelSU-Next (`4.14` Kernel)
 
-- XDA Forums — Redmi Note 8 Pro Ana Bölüm: `https://xdaforums.com/c/redmi-note-8-pro.9380/`
-- XDA Forums — ROMs, Kernels, Recoveries: `https://xdaforums.com/f/redmi-note-8-pro-roms-kernels-recoveries-other.9301/`
-- Project Infinity-X Resmi Sitesi: `https://projectinfinity-x.com/`
-- SourceForge (`begonia` Project Infinity-X / `krispgece` build'leri ve `PBRP-4.0-krispgece` recovery araması)
-- MIUITurkiye Forum (`begonia` Android 16 / Project Infinity-X Türkçe kurulum notları)
+- Stok Infinity-X v3.12 kerneli (`4.14.357-openela-perf`) **`CONFIG_KSU` kapalı** ve non-GKI (4.14) olduğu için **stok halde KernelSU desteklemez**.
+- **Resmi Önerilen:** **Magisk v31.1** (XDA OP ve `flashguide` tarafından önerilir).
+- **Topluluk KSU-Next Seçeneği:** XDA konusu `4810498` (`Jan86`) üzerinden v3.12 için manual-hook'lu özel `boot-ginkgo-InfinityX-v3.12-KSUN-v3.4.0.img` + **KernelSU-Next Manager v3.4.0-legacy** mevcuttur *(v3.4.2+ 4.14 kernelde çalışmaz)*.
+
+---
+
+## 4. Alternatif OEM Arayüz Portları Neden Seçilmedi?
+
+- **HyperOS 2.0 / 3.0 Portları (`RafitaDev` vb.):** `ginkgo`'da mevcut ancak sistem boyutu yüzünden **Repartitioner (disk bölümleme değişikliği)** gerektiriyor ve Snapdragon 665 + 4 GB RAM'de AOSP'ye göre daha ağır kalıyor.
+- **OneUI / ColorOS / OxygenOS Portları:** Deneysel çapraz-marka portları; repartition gerektirir ve günlük kullanım/kamera/banka tarafında yüksek bug riski taşır.
+- **Official Project Infinity-X 3.12 (Android 16):** Repartition gerektirmez, resmi desteklidir, akıcı ve dengelidir.
